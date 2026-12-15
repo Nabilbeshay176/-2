@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚜️ رأيك في جوالة — استبيان الجوالة</title>
+  <style>
+    :root {
+      --bg-overlay: rgba(8, 22, 16, 0.72);
+      --glass: rgba(18, 43, 32, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background-color: #0b1d15;
+      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.25), transparent 55%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 48px;
+      transition: background-image 0.35s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #111827;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .progress-wrap {
+      margin: 18px 0 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      margin-top: 14px;
+    }
+
+    .q-number {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .q-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .option-item.selected {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--accent);
+    }
+
+    .option-item input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 20, 15, 0.72);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #10261d;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .modal-card h2 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    /* Dashboard */
+    .dash-section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dash-section h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .bg-slot {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      background: rgba(34, 197, 94, 0.2);
+      color: #fff;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(250, 204, 21, 0.15);
+      color: #fef08a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- شاشة الاستبيان للجميع -->
+    <div id="surveyView" class="glass-card">
+      <div class="header-row">
+        <span class="badge">⚜️ رأيك في جوالة</span>
+        <button id="openLeaderBtn" class="btn btn-secondary btn-sm" type="button">
+          🔐 دخول القائد
+        </button>
+      </div>
+
+      <h1>استبيان رأي الجوالة</h1>
+      <p class="subtitle">
+        رأيك يهمنا لتطوير الأنشطة والرحلات والاجتماعات الكشفية. الإجابة تستغرق دقيقتين فقط.
+      </p>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">السؤال 1 من 9</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="questionContainer" class="question-box"></div>
+      <div id="errorMsg" class="error-msg"></div>
+
+      <div class="nav-actions">
+        <button id="prevBtn" class="btn btn-secondary" type="button">السابق</button>
+        <button id="nextBtn" class="btn btn-primary" type="button">التالي</button>
+        <button id="submitBtn" class="btn btn-gold hidden" type="button">إرسال الاستبيان</button>
+      </div>
+    </div>
+
+    <!-- شاشة شكر بعد الإرسال -->
+    <div id="thankYouView" class="glass-card hidden">
+      <h1>تم تسجيل رأيك بنجاح! 🎉</h1>
+      <p class="subtitle" style="margin-top: 8px;">
+        شكراً لمشاركتك معنا في تطوير عشيرة الجوالة. تم حفظ إجابتك بنجاح.
+      </p>
+      <div class="nav-actions">
+        <button id="newResponseBtn" class="btn btn-primary" type="button">إرسال استبيان جديد</button>
+        <button id="thankYouLeaderBtn" class="btn btn-secondary" type="button">🔐 دخول القائد</button>
+      </div>
+    </div>
+
+    <!-- لوحة تحكم القائد (مقفولة بكلمة سر) -->
+    <div id="leaderDashboard" class="glass-card hidden">
+      <div class="header-row">
+        <div>
+          <h1>لوحة تحكم القائد — رأيك في جوالة</h1>
+          <span id="sheetStatusPill" class="status-pill">الربط بـ Google Sheets: غير مفعّل</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="backToSurveyBtn" class="btn btn-secondary btn-sm" type="button">العودة للاستبيان</button>
+          <button id="lockLeaderBtn" class="btn btn-danger btn-sm" type="button">قفل اللوحة</button>
+        </div>
+      </div>
+
+      <!-- الإجابات المستلمة -->
+      <div class="dash-section">
+        <h3>الإجابات المستلمة (<span id="responsesCount">0</span>)</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="exportCsvBtn" class="btn btn-primary btn-sm" type="button">تصدير CSV / Excel</button>
+          <button id="clearResponsesBtn" class="btn btn-danger btn-sm" type="button">مسح الردود المحلية</button>
+        </div>
+        <div class="table-wrap">
+          <table id="responsesTable">
+            <thead>
+              <tr>
+                <th>الوقت</th>
+                <th>الاسم</th>
+                <th>س1: الانتظام</th>
+                <th>س2: التقييم</th>
+                <th>س3: الأنشطة</th>
+                <th>س4: الرحلات</th>
+                <th>س5: القيادة</th>
+                <th>س6: التنظيم</th>
+                <th>س7: التعاون</th>
+                <th>س8: اقتراحات</th>
+                <th>س9: رسالة</th>
+              </tr>
+            </thead>
+            <tbody id="responsesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- صور خلفيات الأسئلة 1 إلى 9 -->
+      <div class="dash-section">
+        <h3>صور خلفيات الأسئلة (1 إلى 9)</h3>
+        <p class="subtitle" style="margin-bottom: 10px;">
+          يمكنك رفع صورة مخصصة لكل سؤال من جهازك وتظهر تلقائياً عند الانتقال للسؤال.
+        </p>
+        <div id="bgGrid" class="bg-grid"></div>
+      </div>
+
+      <!-- إعدادات القائد وربط Google Sheets -->
+      <div class="dash-section">
+        <h3>إعدادات القائد وربط Google Sheets</h3>
+        <label class="subtitle" style="display: block; margin-bottom: 6px;">
+          رابط Google Apps Script Web App (اختياري لاستقبال الردود في Google Sheets)
+        </label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+          <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex: 1; min-width: 220px;" />
+          <button id="saveSheetUrlBtn" class="btn btn-primary btn-sm" type="button">حفظ الرابط</button>
+        </div>
+
+        <label class="subtitle" style="display: block; margin-bottom: 6px;">
+          تغيير كلمة سر القائد (الافتراضية: 1234)
+        </label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input id="newPassInput" type="password" placeholder="أدخل كلمة السر الجديدة..." style="flex: 1; min-width: 220px;" />
+          <button id="savePassBtn" class="btn btn-gold btn-sm" type="button">حفظ كلمة السر</button>
+        </div>
+        <div id="settingsFeedback" class="error-msg" style="color: #86efac;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة كلمة سر القائد -->
+  <div id="passwordModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>دخول لوحة تحكم القائد</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        أدخل كلمة سر القائد للوصول إلى الإجابات والخلفيات والإعدادات.
+      </p>
+      <input id="leaderPassInput" type="password" placeholder="كلمة السر..." autocomplete="current-password" />
+      <div id="modalError" class="error-msg"></div>
+      <div class="nav-actions" style="margin-top: 14px;">
+        <button id="cancelModalBtn" class="btn btn-secondary btn-sm" type="button">إلغاء</button>
+        <button id="confirmPassBtn" class="btn btn-primary btn-sm" type="button">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      RESPONSES: "jowala_survey_responses_v1",
+      PASS: "jowala_leader_pass_v1",
+      BACKGROUNDS: "jowala_question_bgs_v1",
+      SHEET_URL: "jowala_google_sheet_url_v1"
+    };
+
+    const QUESTIONS = [
+      {
+        id: "q1",
+        title: "الاسم الثلاثي أو اللقب الكشفي (اختياري)",
+        type: "text",
+        placeholder: "مثال: جوال / أحمد محمود..."
+      },
+      {
+        id: "q2",
+        title: "ما مدى انتظامك في حضور الاجتماعات والأنشطة الأسبوعية؟",
+        type: "radio",
+        options: ["منتظم دائماً", "أحضر معظم الأوقات", "أحضر أحياناً", "أواجه صعوبة في الحضور"]
+      },
+      {
+        id: "q3",
+        title: "كيف تقيّم مستوى البرامج والفقرات الكشفية المقدمة؟",
+        type: "radio",
+        options: ["ممتاز", "جيد جداً", "جيد", "يحتاج إلى تطوير"]
+      },
+      {
+        id: "q4",
+        title: "ما أكثر نوع أنشطة تفضل التركيز عليه في الفترة القادمة؟",
+        type: "radio",
+        options: ["رحلات خلوية ومهارات كشفية", "خدمة عامة ومجتمعية", "تدريبات قيادية ومهارات حياتية", "أنشطة رياضية وثقافية"]
+      },
+      {
+        id: "q5",
+        title: "ما مدى وضوح الأدوار والمسؤوليات داخل رهطك؟",
+        type: "radio",
+        options: ["واضحة جداً", "واضحة إلى حد كبير", "غير واضحة أحياناً", "غير واضحة"]
+      },
+      {
+        id: "q6",
+        title: "كيف تقيّم التواصل والتنظيم بين القيادة والجوالة؟",
+        type: "radio",
+        options: ["منظم وسريع جداً", "جيد ومناسب", "مقبول", "يحتاج تحسين"]
+      },
+      {
+        id: "q7",
+        title: "ما مدى شعورك بروح الأخوة والتعاون داخل العشيرة؟",
+        type: "radio",
+        options: ["عالية جداً", "عالية", "متوسطة", "منخفضة"]
+      },
+      {
+        id: "q8",
+        title: "ما أبرز اقتراح أو فكرة تحب إضافتها لأنشطة الجوالة؟",
+        type: "textarea",
+        placeholder: "اكتب مقترحاتك للرحلات أو المشاريع أو التدريبات..."
+      },
+      {
+        id: "q9",
+        title: "هل لديك أي ملاحظة أو رسالة خاصة تحب إيصالها للقيادة؟",
+        type: "textarea",
+        placeholder: "اكتب رسالتك أو ملاحظتك هنا..."
+      }
+    ];
+
+    let currentStep = 0;
+    const answers = {};
+    let isLeaderAuthenticated = false;
+
+    const surveyView = document.getElementById("surveyView");
+    const thankYouView = document.getElementById("thankYouView");
+    const leaderDashboard = document.getElementById("leaderDashboard");
+    const passwordModal = document.getElementById("passwordModal");
+
+    function getLeaderPassword() {
+      return localStorage.getItem(STORAGE_KEYS.PASS) || "1234";
+    }
+
+    function getResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.RESPONSES) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveResponses(list) {
+      localStorage.setItem(STORAGE_KEYS.RESPONSES, JSON.stringify(list));
+    }
+
+    function getBackgrounds() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.BACKGROUNDS) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function applyQuestionBackground(index) {
+      const bgs = getBackgrounds();
+      const customImg = bgs[index];
+      if (customImg) {
+        document.body.style.backgroundImage = `linear-gradient(var(--bg-overlay), var(--bg-overlay)), url("${customImg}")`;
+      } else {
+        document.body.style.backgroundImage =
+          `linear-gradient(var(--bg-overlay), var(--bg-overlay)), radial-gradient(circle at top right, rgba(34, 197, 94, 0.25), transparent 55%)`;
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const container = document.getElementById("questionContainer");
+      const errorMsg = document.getElementById("errorMsg");
+      errorMsg.textContent = "";
+
+      applyQuestionBackground(currentStep);
+
+      document.getElementById("progressText").textContent = `السؤال ${currentStep + 1} من ${QUESTIONS.length}`;
+      const pct = Math.round((currentStep / QUESTIONS.length) * 100);
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      document.getElementById("prevBtn").disabled = currentStep === 0;
+      const isLast = currentStep === QUESTIONS.length - 1;
+      document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+      document.getElementById("submitBtn").classList.toggle("hidden", !isLast);
+
+      const savedVal = answers[q.id] || "";
+      let inputHtml = "";
+
+      if (q.type === "text") {
+        inputHtml = `<input id="currentAnswerInput" type="text" value="${escapeHtml(savedVal)}" placeholder="${escapeHtml(q.placeholder || "")}" />`;
+      } else if (q.type === "textarea") {
+        inputHtml = `<textarea id="currentAnswerInput" placeholder="${escapeHtml(q.placeholder || "")}">${escapeHtml(savedVal)}</textarea>`;
+      } else if (q.type === "radio") {
+        inputHtml = `<div class="options-grid">` +
+          q.options.map((opt, idx) => {
+            const checked = savedVal === opt ? "checked" : "";
+            const selectedCls = savedVal === opt ? "selected" : "";
+            return `
+              <label class="option-item ${selectedCls}" data-opt-index="${idx}">
+                <input type="radio" name="radioAnswer" value="${escapeHtml(opt)}" ${checked} />
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `;
+          }).join("") +
+          `</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="q-number">السؤال ${currentStep + 1}</div>
+        <div class="q-title">${escapeHtml(q.title)}</div>
+        ${inputHtml}
+      `;
+
+      if (q.type === "radio") {
+        container.querySelectorAll(".option-item").forEach(label => {
+          label.addEventListener("click", () => {
+            const input = label.querySelector("input");
+            input.checked = true;
+            answers[q.id] = input.value;
+            container.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
+            label.classList.add("selected");
+            errorMsg.textContent = "";
+          });
+        });
+      } else {
+        const inp = document.getElementById("currentAnswerInput");
+        inp.addEventListener("input", () => {
+          answers[q.id] = inp.value;
+          errorMsg.textContent = "";
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function validateCurrentStep() {
+      const q = QUESTIONS[currentStep];
+      if (q.type === "radio" && !answers[q.id]) {
+        document.getElementById("errorMsg").textContent = "من فضلك اختر إجابة قبل الانتقال للسؤال التالي.";
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (!validateCurrentStep()) return;
+      if (currentStep 
